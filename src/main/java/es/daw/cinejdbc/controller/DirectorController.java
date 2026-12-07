@@ -68,4 +68,11 @@ public class DirectorController {
         }
         return "redirect:/directores";
     }
+
+    @GetMapping("/estadisticas")
+    public String listarEstadisticas(@PathVariable  String nombre, Model model) {
+        directorService.listarEstadisticas(nombre);
+        return "directores/listaEstadisticas";
+
+    }
 }

@@ -50,4 +50,8 @@ public class DirectorService {
         }
         directorRepository.delete(id);
     }
+
+    public void listarEstadisticas(String nombre) {
+        directorRepository.listarEstadisticas(nombre);
+    }
 }

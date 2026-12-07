@@ -17,10 +17,13 @@
             </tr>
             </thead>
             <tbody>
-            <tr>
-                <td>Director de ejemplo</td>
-                <td>0</td>
-                <td>0</td>
+            <tr th:each="e : ${estadisticas}">
+                <td th:text="${e.nombre}">Director</td>
+                <td>
+                    <span th:if="${e.numPeliculas} > 0" th:text="${e.numPeliculas}"></span>
+                    <span th:unless="${e.numPeliculas} > 0" >Sin peliculas</span>
+                </td>
+                <td th:text="${e.numEntradas}"><s/td>
             </tr>
             </tbody>
         </table>

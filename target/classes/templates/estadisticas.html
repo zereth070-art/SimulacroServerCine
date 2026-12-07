@@ -18,9 +18,10 @@
             </thead>
             <tbody>
             <tr>
-                <td>Director de ejemplo</td>
-                <td>0</td>
-                <td>0</td>
+                <td th:for="director" th:text="${director.name}"></td>
+                <td th:text="${director.nombre}"></td>
+                <td th:text="${director.numPeliculas}"></td>
+                <td th:text="${director.totalEntradas}"></td>
             </tr>
             </tbody>
         </table>

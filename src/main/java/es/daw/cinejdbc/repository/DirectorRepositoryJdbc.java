@@ -1,5 +1,6 @@
 package es.daw.cinejdbc.repository;
 
+import es.daw.cinejdbc.dto.EstadisticaDirectorDto;
 import es.daw.cinejdbc.exception.AccesoDatosException;
 import es.daw.cinejdbc.model.Director;
 import java.sql.Connection;
@@ -96,21 +97,41 @@ public class DirectorRepositoryJdbc implements DirectorRepository {
         }
     }
 
+    @Override
+    public List<EstadisticaDirectorDto> listarEstadisticas(String nombre) {
+        List<EstadisticaDirectorDto> estadisticas = new ArrayList<>();
+        String sql = """
+            SELECT d.nombre,
+                       COUNT(p.id) AS num_peliculas,
+                       COALESCE(SUM(p.entradas), 0) AS total_entradas
+                FROM director d
+                LEFT JOIN pelicula p ON p.director_id = d.id
+                GROUP BY d.id, d.nombre
+                ORDER BY d.nombre
+                """;
+
+        try (Connection con = dataSource.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)){
+            ResultSet  rs = ps.executeQuery(sql);
+            while (rs.next()) {
+                String nombreDirector = rs.getString("nombre");
+                long numbrePelicula = rs.getLong("num_peliculas");
+                long totalEntradas = rs.getLong("total_entradas");
+                EstadisticaDirectorDto estadisticaDirectorDto = new EstadisticaDirectorDto(nombreDirector, numbrePelicula, totalEntradas);
+                estadisticas.add(estadisticaDirectorDto);
+            }
+            return estadisticas;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     private Director mapRow(ResultSet rs) throws SQLException {
         return new Director(
                 rs.getInt("id"),
                 rs.getString("nombre")
         );
     }
-    public void estadisticas(){
-        String sql = "SELECT d.nombre,\n" +
-                "       COUNT(p.id) AS num_peliculas,\n" +
-                "       COALESCE(SUM(p.entradas), 0) AS total_entradas\n" +
-                "FROM director d\n" +
-                "LEFT JOIN pelicula p ON p.director_id = d.id\n" +
-                "GROUP BY d.id, d.nombre\n" +
-                "ORDER BY d.nombre";
 
-    }
 }
 
