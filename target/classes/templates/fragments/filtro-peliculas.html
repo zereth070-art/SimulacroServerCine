@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="camposFiltro" class="row g-2 align-items-start mt-1">
+    <div class="col-md-4">
+        <label for="titulo" class="form-label">Título</label>
+        <input type="text" id="titulo" class="form-control" th:field="*{titulo}"
+               th:classappend="${#fields.hasErrors('titulo')} ? 'is-invalid'">
+        <div class="invalid-feedback" th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}"></div>
+    </div>
+    <div class="col-md-2">
+        <label for="director" class="form-label">Director</label>
+        <input type="text" id="director" class="form-control" th:field="*{director}"
+               th:classappend="${#fields.hasErrors('director')} ? 'is-invalid'">
+        <div class="invalid-feedback" th:if="${#fields.hasErrors('director')}" th:errors="*{director}"></div>
+    </div>
+    <div class="col-md-2">
+        <label for="entradasMin" class="form-label">Entradas mín.</label>
+        <input type="text" id="entradasMin" class="form-control" th:field="*{entradasMin}" inputmode="numeric"
+               th:classappend="${#fields.hasErrors('entradasMin')} ? 'is-invalid'">
+        <div class="invalid-feedback" th:if="${#fields.hasErrors('entradasMin')}" th:errors="*{entradasMin}"></div>
+    </div>
+    <div class="col-md-2">
+        <label for="orden" class="form-label">Orden</label>
+        <select id="orden" class="form-select" th:field="*{orden}"
+                th:classappend="${#fields.hasErrors('orden')} ? 'is-invalid'">
+            <option value="estreno">Estreno</option>
+            <option value="titulo">Título</option>
+            <option value="entradas">Entradas</option>
+            <option value="director">Director</option>
+        </select>
+        <div class="invalid-feedback" th:if="${#fields.hasErrors('orden')}" th:errors="*{orden}"></div>
+    </div>
+    <div class="col-md-2">
+        <label for="limite" class="form-label">Límite</label>
+        <input type="text" id="limite" class="form-control" th:field="*{limite}" inputmode="numeric"
+               th:classappend="${#fields.hasErrors('limite')} ? 'is-invalid'">
+        <div class="invalid-feedback" th:if="${#fields.hasErrors('limite')}" th:errors="*{limite}"></div>
+    </div>
+</div>
+</body>
+</html>

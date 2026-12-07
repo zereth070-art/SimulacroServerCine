@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Error - CineJDBC')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-danger">
+                <div class="card-body text-center py-5">
+                    <i class="bi bi-exclamation-triangle text-danger display-4"></i>
+                    <h1 class="h3 mt-3">Se ha producido un error</h1>
+                    <p class="text-muted" th:text="${message} ?: 'Ha ocurrido un error inesperado al procesar la solicitud.'"></p>
+                    <p class="text-muted small" th:if="${status}">
+                        <span th:text="'Código ' + ${status}"></span>
+                        <span th:if="${error}" th:text="' - ' + ${error}"></span>
+                    </p>
+                    <a class="btn btn-primary mt-2" th:href="@{/peliculas}">
+                        <i class="bi bi-house me-1"></i>Volver al inicio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>
